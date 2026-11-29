@@ -53,7 +53,7 @@ export default function Storefront() {
   useStoreMotion(root, scroller, lookbook, chapters.length, setChapter);
 
   useEffect(() => {
-    const hero = root.current?.querySelector(".hero");
+    const hero = root.current?.querySelector(".hero-runway");
     if (!hero) return;
     const observer = new IntersectionObserver(([entry]) => setOverHero(entry.intersectionRatio >= 0.02), {
       rootMargin: "-64px 0px 0px 0px",
@@ -153,7 +153,7 @@ export default function Storefront() {
 
   return (
     <div ref={root} id="top" tabIndex={-1}>
-      <a className="skip" href="#collection">Skip to collection</a>
+      <a className="skip" href="#collection" onClick={navigate}>Skip to collection</a>
       <header className={overHero ? "header header--over-hero" : "header"}>
         <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog">
           <Menu size={17} strokeWidth={1.65} /> <span>Menu</span>
@@ -169,28 +169,31 @@ export default function Storefront() {
       </header>
 
       <main>
-        <section className="hero" aria-labelledby="headline">
-          <div className="hero__backdrop" aria-hidden="true" />
-          <div className="hero__masthead" aria-hidden="true">
-            <div className="hero__mark-mask"><span>COOOLS</span></div>
-          </div>
-          <div className="hero__portrait">
-            <Image src="/images/hero-portrait.webp" alt="" fill preload sizes="(max-width: 620px) 100vw, 70vw" />
-          </div>
-          <div className="hero__wash" aria-hidden="true" />
-          <div className="hero__inner">
-            <p className="eyebrow hero__enter">The first collection</p>
-            <h1 className="hero__title" id="headline"><span>Out of the ordinary.</span></h1>
-            <p className="hero__description hero__enter">Sculptural sunglasses for long days and late light.</p>
-            <a href="#collection" onClick={navigate} className="button button--paper hero__enter">Shop the collection</a>
-          </div>
-          <div className="hero__edge">
-            <button className="eyebrow hero__frame" type="button" onClick={() => openFrame(frames[0])} aria-haspopup="dialog">
-              Featured frame <span>Afterimage</span>
-            </button>
-            <a href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
-          </div>
-        </section>
+        <div className="hero-runway">
+          <section className="hero" aria-labelledby="headline">
+            <div className="hero__backdrop" aria-hidden="true" />
+            <div className="hero__masthead" aria-hidden="true">
+              <div className="hero__mark-mask"><span>COOOLS</span></div>
+            </div>
+            <div className="hero__portrait">
+              <Image src="/images/hero-portrait.webp" alt="" fill preload sizes="(max-width: 900px) 100vw, 80vw" />
+            </div>
+            <div className="hero__wash" aria-hidden="true" />
+            <div className="hero__inner">
+              <div className="hero__message">
+                <h1 className="hero__title" id="headline"><span>Out of the ordinary.</span></h1>
+                <p className="hero__description hero__enter">Sculptural sunglasses for long days and late light.</p>
+              </div>
+              <a href="#collection" onClick={navigate} className="button button--paper hero__enter">Shop the collection</a>
+            </div>
+            <div className="hero__edge">
+              <button className="eyebrow hero__frame" type="button" onClick={() => openFrame(frames[0])} aria-haspopup="dialog">
+                Featured frame <span>Afterimage</span>
+              </button>
+              <a href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
+            </div>
+          </section>
+        </div>
 
         <section className="collection section-pad" id="collection" tabIndex={-1} aria-labelledby="collection-heading">
           <div className="section-head" data-reveal>
