@@ -33,10 +33,10 @@ export default function ProductEditorial({ onNavigate }: { onNavigate: (event: M
           </div>
           <div className={styles.rows}>
             {details.map(({ title, description, image, alt }) => (
-              <div className={styles.detail} key={image} data-reveal>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <div className={styles.detailPhoto}>
+              <div className={styles.detail} key={image} data-detail-row>
+                <h3 data-detail-copy>{title}</h3>
+                <p data-detail-copy>{description}</p>
+                <div className={styles.detailPhoto} data-detail-photo>
                   <Image src={`/images/product-details/${image}.webp`} alt={alt} fill sizes="(max-width: 680px) 90vw, (max-width: 900px) 38vw, 24vw" />
                 </div>
               </div>

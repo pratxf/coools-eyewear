@@ -48,6 +48,34 @@ export function useStoreMotion(
         });
       });
 
+      root.current?.querySelectorAll<HTMLElement>("[data-detail-row]").forEach((row) => {
+        const copy = row.querySelectorAll<HTMLElement>("[data-detail-copy]");
+        const photo = row.querySelector<HTMLElement>("[data-detail-photo]");
+        if (copy.length > 0) {
+          gsap.from(copy, {
+            y: 22,
+            opacity: 0,
+            duration: 0.68,
+            stagger: 0.11,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: copy[0], start: "top 91%", once: true },
+          });
+        }
+
+        const image = photo?.querySelector("img");
+        if (photo && image) {
+          gsap.timeline({ scrollTrigger: { trigger: photo, start: "top 86%", once: true } })
+            .fromTo(photo, { clipPath: "inset(0% 100% 0% 0%)" }, {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 0.82,
+              ease: "power3.inOut",
+              clearProps: "clipPath",
+            }, 0)
+            .from(image, { scale: 1.1, duration: 1.12, ease: "power3.out", clearProps: "transform" }, 0);
+        }
+      });
+
       return () => {
         window.removeEventListener("hashchange", syncHashScroll);
         gsap.ticker.remove(tick);
