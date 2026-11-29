@@ -1,0 +1,86 @@
+.details {
+  padding: clamp(3rem, 6.5vw, 7rem) clamp(1.25rem, 7vw, 9rem);
+  background: #fafaf8;
+}
+
+.details:focus { outline: none; }
+.detailsInner { max-width: 96rem; margin-inline: auto; }
+.detailsInner :global(.section-head) { margin-bottom: clamp(2rem, 4.8vw, 5rem); }
+.rows { border-top: 1px solid #d2d3cd; }
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr) minmax(0, .96fr);
+  gap: clamp(1.4rem, 4.4vw, 5.5rem);
+  align-items: end;
+  padding-block: clamp(1.4rem, 2.6vw, 3rem);
+  border-bottom: 1px solid #d2d3cd;
+}
+
+.detail h3 {
+  font-size: clamp(1.45rem, 2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.detail p {
+  max-width: 30rem;
+  color: #434650;
+  font-size: clamp(1.19rem, 1.58vw, 1.75rem);
+  line-height: 1.24;
+}
+
+.detailPhoto {
+  position: relative;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.detailPhoto img { object-fit: cover; }
+
+.shop {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  place-items: center;
+  min-height: clamp(30rem, 43vw, 55rem);
+  overflow: hidden;
+  color: var(--paper);
+  background: #101c35;
+}
+
+.shopPhoto { z-index: -2; object-fit: cover; object-position: center 43%; }
+.shop::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #07112a85, #07112a33 42%, transparent 68%);
+}
+
+.shopContent { padding: 2rem; text-align: center; }
+.shopContent h2 {
+  font: italic 500 clamp(3rem, 5.5vw, 6.4rem)/1 var(--coools-font);
+  letter-spacing: -.022em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px #04081766;
+}
+
+.shopContent a:focus-visible { outline-color: var(--paper); }
+
+@media (max-width: 900px) and (min-width: 681px) {
+  .detail { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: .65rem 1.75rem; }
+  .detail p { grid-column: 1; }
+  .detailPhoto { grid-area: 1 / 2 / 3; align-self: center; }
+}
+
+@media (max-width: 680px) {
+  .detail { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .detailPhoto { margin-top: .7rem; }
+  .shop { grid-template-columns: 1fr; min-height: max(32rem, 66svh); align-items: end; }
+  .shopPhoto { object-position: 82% 42%; }
+  .shop::after { background: linear-gradient(0deg, #050b20e8, #050b2080 32%, transparent 65%); }
+  .shopContent { padding: 2rem 1.25rem 2.75rem; }
+}

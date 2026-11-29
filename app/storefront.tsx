@@ -13,10 +13,31 @@ import StickyCampaign from "./sticky-campaign";
 import FrameColors from "./frame-colors";
 import CollectionCard from "./collection-card";
 import ParallaxLookbook from "./parallax-lookbook";
+import ProductEditorial from "./product-editorial";
 import StoreMenu from "./store-menu";
+import BeamWordmarkFooter from "../components/ui/beam-wordmark-footer";
 
 type Bag = Partial<Record<FrameId, number>>;
 type Panel = "menu" | "product" | "bag" | null;
+
+const footerColumns = [
+  {
+    title: "Shop",
+    links: [
+      { label: "Collection", href: "#collection" },
+      { label: "Frame finishes", href: "#frame-colors" },
+      { label: "Product Details", href: "#product-details" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      { label: "Lookbook", href: "#lookbook" },
+      { label: "Campaign", href: "#campaign" },
+      { label: "Back to top", href: "#top" },
+    ],
+  },
+];
 
 function readBag(): Bag {
   try {
@@ -30,10 +51,6 @@ function readBag(): Bag {
   } catch {
     return {};
   }
-}
-
-function Wordmark() {
-  return <span className="wordmark">coools</span>;
 }
 
 export default function Storefront() {
@@ -215,25 +232,29 @@ export default function Storefront() {
         </section>
 
         <ParallaxLookbook />
+
+        <ProductEditorial onNavigate={navigate} />
       </main>
 
-      <footer className="footer section-pad" id="footer">
-        <div className="footer__top">
-          <nav aria-label="Footer navigation">
-            <a href="#collection" onClick={navigate}>Collection</a>
-            <a href="#lookbook" onClick={navigate}>Lookbook</a>
-          </nav>
-          <a href="#top" onClick={navigate}>Back to top</a>
-        </div>
-        <div className="footer__brand" aria-hidden="true"><Wordmark /></div>
-        <div className="footer__end">
-          <span>© 2026 Coools Eyewear</span>
-          <span className="footer__credits">
-            <a href="https://skiper-ui.com/v1/skiper17">Card motion by Skiper UI</a>
-            <a href="https://skiper-ui.com/v1/skiper30">Parallax by Skiper UI</a>
-          </span>
-        </div>
-      </footer>
+      <BeamWordmarkFooter
+        id="footer"
+        brand="Coools"
+        company="Coools Eyewear"
+        wordmark="COOOLS"
+        year={2026}
+        columns={footerColumns}
+        socials={[]}
+        credits={[]}
+        onNavigate={navigate}
+        background="#070a29"
+        ink="#f6f5ee"
+        accent="#829aff"
+        wordTop="#5974d5"
+        wordFoot="#354993"
+        fontSans="var(--coools-font)"
+        wordWeight={600}
+        cut={0.12}
+      />
 
       <dialog
         className={panel === "menu" ? "panel panel--menu" : "panel"}

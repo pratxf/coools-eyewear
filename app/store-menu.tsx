@@ -12,6 +12,7 @@ const destinations = [
   { label: "Home", href: "#top" },
   { label: "Campaign", href: "#campaign" },
   { label: "Frame finishes", href: "#frame-colors" },
+  { label: "Product Details", href: "#product-details" },
 ] as const;
 
 export default function StoreMenu({

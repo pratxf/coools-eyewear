@@ -15,7 +15,7 @@
 .brand {
   grid-area: 1 / 2;
   font: 600 clamp(2rem, 2.7vw, 3.15rem)/.9 var(--coools-font);
-  letter-spacing: -.075em;
+  letter-spacing: -.04em;
 }
 
 .close {

@@ -48,13 +48,6 @@ export function useStoreMotion(
         });
       });
 
-      gsap.fromTo(".footer__brand", { y: 75, opacity: 0.3 }, {
-        y: 0,
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ".footer__brand", start: "top bottom", end: "center 85%", scrub: true },
-      });
-
       return () => {
         window.removeEventListener("hashchange", syncHashScroll);
         gsap.ticker.remove(tick);
