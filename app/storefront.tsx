@@ -46,10 +46,22 @@ export default function Storefront() {
   const [preview, setPreview] = useState<Frame>(frames[0]);
   const [chapter, setChapter] = useState(0);
   const [checkout, setCheckout] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const count = Object.values(bag).reduce((sum, quantity) => sum + quantity, 0);
   const total = frames.reduce((sum, frame) => sum + frame.price * (bag[frame.id] ?? 0), 0);
   const scene = chapters[chapter];
   useStoreMotion(root, scroller, lookbook, chapters.length, setChapter);
+
+  useEffect(() => {
+    const hero = root.current?.querySelector(".hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setOverHero(entry.intersectionRatio >= 0.02), {
+      rootMargin: "-64px 0px 0px 0px",
+      threshold: 0.02,
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setBag(readBag());
@@ -142,7 +154,7 @@ export default function Storefront() {
   return (
     <div ref={root} id="top" tabIndex={-1}>
       <a className="skip" href="#collection">Skip to collection</a>
-      <header className="header">
+      <header className={overHero ? "header header--over-hero" : "header"}>
         <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog">
           <Menu size={17} strokeWidth={1.65} /> <span>Menu</span>
         </button>
@@ -158,18 +170,24 @@ export default function Storefront() {
 
       <main>
         <section className="hero" aria-labelledby="headline">
-          <div className="hero__visual">
-            <Image className="hero__photo" src="/images/hero.webp" alt="" fill priority sizes="100vw" />
+          <div className="hero__backdrop" aria-hidden="true" />
+          <div className="hero__masthead" aria-hidden="true">
+            <div className="hero__mark-mask"><span>COOOLS</span></div>
           </div>
-          <div className="hero__wash" />
+          <div className="hero__portrait">
+            <Image src="/images/hero-portrait.webp" alt="" fill preload sizes="(max-width: 620px) 100vw, 70vw" />
+          </div>
+          <div className="hero__wash" aria-hidden="true" />
           <div className="hero__inner">
-            <p className="eyebrow hero__enter"><span className="hero__dot" /> The first collection</p>
-            <h1 id="headline"><span className="hero__line"><span>Out of the</span></span><span className="hero__line"><span>ordinary.</span></span></h1>
-            <p className="hero__description hero__enter">Sculptural sunglasses for long days<br className="desktop-break" /> and late light.</p>
+            <p className="eyebrow hero__enter">The first collection</p>
+            <h1 className="hero__title" id="headline"><span>Out of the ordinary.</span></h1>
+            <p className="hero__description hero__enter">Sculptural sunglasses for long days and late light.</p>
             <a href="#collection" onClick={navigate} className="button button--paper hero__enter">Shop the collection</a>
           </div>
           <div className="hero__edge">
-            <span className="eyebrow">Featured frame / Afterimage</span>
+            <button className="eyebrow hero__frame" type="button" onClick={() => openFrame(frames[0])} aria-haspopup="dialog">
+              Featured frame <span>Afterimage</span>
+            </button>
             <a href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
           </div>
         </section>

@@ -24,15 +24,22 @@ export function useStoreMotion(
       gsap.ticker.add(tick);
 
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      intro.from(".hero__photo", { scale: 1.1, duration: 1.45 }, 0)
-        .from(".hero__line > span", { yPercent: 112, stagger: 0.1, duration: 0.95 }, 0.07)
-        .from(".hero__enter", { y: 17, opacity: 0, stagger: 0.09, duration: 0.65 }, 0.31);
+      const hero = root.current?.querySelector(".hero");
+      if (hero && hero.getBoundingClientRect().bottom > 0 && window.scrollY < 80) {
+        intro.from(".hero__mark-mask > span", { yPercent: 110, duration: 1.24 }, 0)
+          .from(".hero__portrait img", { yPercent: 8, opacity: 0, duration: 1.35 }, 0.13)
+          .from(".hero__title > span", { yPercent: 108, duration: 0.86 }, 0.39)
+          .from(".hero__enter", { y: 13, opacity: 0, stagger: 0.075, duration: 0.6 }, 0.52);
+      }
 
-      gsap.to(".hero__visual", {
-        yPercent: 15,
-        ease: "none",
+      gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-      });
+      })
+        .to(".hero__backdrop", { yPercent: 9 }, 0)
+        .to(".hero__masthead", { yPercent: 42, opacity: 0.48 }, 0)
+        .to(".hero__portrait", { yPercent: -10, scale: 1.045 }, 0)
+        .to(".hero__inner", { y: -48 }, 0);
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
