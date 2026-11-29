@@ -13,6 +13,7 @@ import { useStoreMotion } from "./motion";
 import StickyCampaign from "./sticky-campaign";
 import FrameColors from "./frame-colors";
 import CollectionCard from "./collection-card";
+import StoreMenu from "./store-menu";
 
 type Bag = Partial<Record<FrameId, number>>;
 type Panel = "menu" | "product" | "bag" | null;
@@ -40,6 +41,8 @@ export default function Storefront() {
   const scroller = useRef<Lenis | null>(null);
   const lookbook = useRef<ScrollTrigger | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const menuAnimation = useRef<gsap.core.Timeline | null>(null);
+  const menuClosing = useRef(false);
   const story = useRef<HTMLDivElement>(null);
   const fit = useRef<HTMLDivElement>(null);
   const [panel, setPanel] = useState<Panel>(null);
@@ -88,6 +91,20 @@ export default function Storefront() {
       if (element.open) element.close();
       scroller.current?.start();
     }
+
+    if (panel !== "menu" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const context = gsap.context(() => {
+      menuAnimation.current = gsap.timeline()
+        .fromTo(element, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.56, ease: "power3.inOut" }, 0)
+        .from("[data-menu-top]", { y: -12, opacity: 0, duration: 0.38, ease: "power2.out" }, 0.13)
+        .from("[data-menu-feature]", { y: 22, opacity: 0, duration: 0.5, stagger: 0.07, ease: "power3.out" }, 0.19)
+        .from("[data-menu-photo]", { scale: 1.075, duration: 0.67, stagger: 0.07, ease: "power3.out" }, 0.19)
+        .from("[data-menu-link]", { y: 12, opacity: 0, duration: 0.4, stagger: 0.045, ease: "power2.out" }, 0.26);
+    }, element);
+    return () => {
+      menuAnimation.current = null;
+      context.revert();
+    };
   }, [panel]);
 
   useEffect(() => {
@@ -106,21 +123,45 @@ export default function Storefront() {
     return () => context.revert();
   }, [preview]);
 
+  function closePanel(afterClose?: () => void) {
+    if (menuClosing.current) return;
+    const element = dialog.current;
+    const finish = () => {
+      if (element?.open) element.close();
+      element?.removeAttribute("data-closing");
+      menuClosing.current = false;
+      setPanel(null);
+      afterClose?.();
+    };
+    const animation = menuAnimation.current;
+    if (panel === "menu" && animation && animation.progress() > 0) {
+      menuClosing.current = true;
+      element?.setAttribute("data-closing", "");
+      animation.eventCallback("onReverseComplete", finish);
+      animation.timeScale(1.45).reverse();
+    } else {
+      finish();
+    }
+  }
+
   function navigate(event: MouseEvent<HTMLAnchorElement>) {
     const hash = event.currentTarget.hash;
     const destination = document.getElementById(hash.slice(1));
     if (!destination || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
-    if (dialog.current?.open) dialog.current.close();
-    setPanel(null);
-    destination.focus({ preventScroll: true });
-    if (scroller.current) {
-      scroller.current.start();
-      scroller.current.scrollTo(destination);
-    } else {
-      destination.scrollIntoView();
-    }
+    const scroll = () => {
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+      destination.focus({ preventScroll: true });
+      if (scroller.current) {
+        scroller.current.start();
+        const target = hash === "#lookbook" ? lookbook.current?.start ?? destination : destination;
+        scroller.current.scrollTo(target);
+      } else {
+        destination.scrollIntoView();
+      }
+    };
+    if (dialog.current?.open) closePanel(scroll);
+    else scroll();
   }
 
   function showScene(index: number) {
@@ -157,10 +198,10 @@ export default function Storefront() {
     <div ref={root} id="top" tabIndex={-1}>
       <a className="skip" href="#collection" onClick={navigate}>Skip to collection</a>
       <header className={overHero ? "header header--over-hero" : "header"}>
-        <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog">
+        <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog" aria-expanded={panel === "menu"}>
           <Menu size={17} strokeWidth={1.65} /> <span>Menu</span>
         </button>
-        <a className="header__brand" href="#top" onClick={navigate} aria-label="Coools home"><Wordmark /></a>
+        <a className="header__brand" href="#top" onClick={navigate} aria-label="Coools home">COOOLS</a>
         <nav className="header__links" aria-label="Main navigation">
           <a href="#collection" onClick={navigate}>Collection</a>
           <a href="#lookbook" onClick={navigate}>Lookbook</a>
@@ -269,21 +310,17 @@ export default function Storefront() {
         className={panel === "menu" ? "panel panel--menu" : "panel"}
         ref={dialog}
         aria-labelledby="panel-title"
-        onCancel={(event) => { event.preventDefault(); setPanel(null); }}
-        onClick={(event) => { if (event.target === event.currentTarget) setPanel(null); }}
+        onCancel={(event) => { event.preventDefault(); closePanel(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) closePanel(); }}
       >
+        {panel === "menu" ? (
+          <StoreMenu onClose={() => closePanel()} onNavigate={navigate} />
+        ) : (
         <div className="panel__inner" data-lenis-prevent>
           <div className="panel__heading">
-            <h2 id="panel-title" tabIndex={-1}>{panel === "menu" ? "Menu" : panel === "product" ? activeFrame.name : `Bag (${count})`}</h2>
-            <button type="button" className="icon-button" aria-label="Close panel" onClick={() => setPanel(null)} autoFocus><X size={24} strokeWidth={1.5} /></button>
+            <h2 id="panel-title" tabIndex={-1}>{panel === "product" ? activeFrame.name : `Bag (${count})`}</h2>
+            <button type="button" className="icon-button" aria-label="Close panel" onClick={() => closePanel()} autoFocus><X size={24} strokeWidth={1.5} /></button>
           </div>
-          {panel === "menu" && (
-            <nav className="menu-links" aria-label="Explore Coools">
-              <a href="#collection" onClick={navigate}>Collection</a>
-              <a href="#lookbook" onClick={navigate}>Lookbook</a>
-              <a href="#details" onClick={navigate}>Frame details</a>
-            </nav>
-          )}
           {panel === "product" && (
             <div className="panel__product">
               <div className="panel__image"><Image src={activeFrame.image} alt={`${activeFrame.name} in ${activeFrame.color}`} fill sizes="(max-width: 520px) 100vw, 460px" /></div>
@@ -318,6 +355,7 @@ export default function Storefront() {
               </div>
           )}
         </div>
+        )}
       </dialog>
     </div>
   );

@@ -130,7 +130,7 @@ export default function FrameColors() {
   }
 
   return (
-    <section className={styles.section} id="frame-colors" aria-labelledby="frame-colors-heading">
+    <section className={styles.section} id="frame-colors" aria-labelledby="frame-colors-heading" tabIndex={-1}>
       <div className={styles.stage}>
         <div className={styles.copy}>
           <h2 id="frame-colors-heading">One silhouette.<br />Four finishes.</h2>
