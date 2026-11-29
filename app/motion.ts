@@ -97,8 +97,7 @@ export function useStoreMotion(
           .to(portrait, {
             y: () => hero.clientHeight * 0.79 - portrait.offsetTop - portrait.offsetHeight * 0.94,
             duration: 1,
-          }, 0)
-          .to(".hero__message", { y: -18, opacity: 0, duration: 0.22 }, 0.74);
+          }, 0);
       }
 
       const header = root.current?.querySelector(".header");
