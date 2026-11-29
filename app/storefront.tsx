@@ -11,6 +11,7 @@ import { campaignCards, chapters, frames, price } from "./catalog";
 import type { Frame, FrameId } from "./catalog";
 import { useStoreMotion } from "./motion";
 import StickyCampaign from "./sticky-campaign";
+import FrameColors from "./frame-colors";
 
 type Bag = Partial<Record<FrameId, number>>;
 type Panel = "menu" | "product" | "bag" | null;
@@ -191,6 +192,8 @@ export default function Storefront() {
         </div>
 
         <StickyCampaign cards={campaignCards} />
+
+        <FrameColors scroller={scroller} />
 
         <section className="collection section-pad" id="collection" tabIndex={-1} aria-labelledby="collection-heading">
           <div className="section-head" data-reveal>
