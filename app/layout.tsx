@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cools-eyewear.sparsekite2.chatgpt.site"),
-  title: "Coools | Out of the ordinary",
-  description: "Sculptural sunglasses for long days and late light. Explore the first Coools collection.",
+  title: "Coools Eyewear",
+  description: "Explore four sunglasses styles in the Coools collection.",
   openGraph: {
-    title: "Coools | Out of the ordinary",
-    description: "Sculptural sunglasses for long days and late light.",
+    title: "Coools Eyewear",
+    description: "Explore four sunglasses styles in the Coools collection.",
     images: ["/images/hero.webp"],
   },
 };

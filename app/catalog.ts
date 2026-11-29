@@ -7,7 +7,7 @@ export const frames = [
     image: "/images/afterimage.webp",
     swatch: "#244bfa",
     shape: "Sculpted rectangle",
-    description: "A low, curved silhouette in high-gloss cobalt. The one that started it all.",
+    description: "A low, curved frame in high-gloss cobalt.",
   },
   {
     id: "daytrip",
@@ -17,7 +17,7 @@ export const frames = [
     image: "/images/daytrip.webp",
     swatch: "#974b2a",
     shape: "Soft square",
-    description: "A warm tortoise finish and generous proportions, made for afternoons that run long.",
+    description: "A generous square frame in warm tortoiseshell.",
   },
   {
     id: "lowtide",
@@ -49,19 +49,16 @@ export const price = (amount: number) => `$${amount.toFixed(2)}`;
 export const chapters = [
   {
     label: "Open air",
-    title: "Take the long way.",
     image: "/images/campaign.webp",
     alt: "Person in sunglasses by an open-top car on the coast",
   },
   {
     label: "Blue hour",
-    title: "Stay out later.",
     image: "/images/hero.webp",
     alt: "Blue-lit portrait in cobalt sunglasses",
   },
   {
     label: "In focus",
-    title: "Leave an afterimage.",
     image: "/images/detail.webp",
     alt: "Close-up of a sculpted cobalt sunglasses frame",
   },

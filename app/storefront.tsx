@@ -91,7 +91,6 @@ export default function Storefront() {
     if (!story.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
       gsap.from(".story__shot", { opacity: 0, scale: 1.045, duration: 0.72, ease: "power2.out", clearProps: "all" });
-      gsap.from(".story__title", { y: 22, opacity: 0, duration: 0.48, ease: "power3.out", clearProps: "all" });
     }, story);
     return () => context.revert();
   }, [chapter]);
@@ -182,23 +181,17 @@ export default function Storefront() {
             <div className="hero__inner">
               <div className="hero__message">
                 <h1 className="hero__title" id="headline"><span>Out of the ordinary.</span></h1>
-                <p className="hero__description hero__enter">Sculptural sunglasses for long days and late light.</p>
+                <p className="hero__description hero__enter">Sunglasses in four frame styles.</p>
               </div>
               <a href="#collection" onClick={navigate} className="button button--paper hero__enter">Shop the collection</a>
             </div>
-            <div className="hero__edge">
-              <button className="eyebrow hero__frame" type="button" onClick={() => openFrame(frames[0])} aria-haspopup="dialog">
-                Featured frame <span>Afterimage</span>
-              </button>
-              <a href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
-            </div>
+            <a className="hero__scroll" href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
           </section>
         </div>
 
         <section className="collection section-pad" id="collection" tabIndex={-1} aria-labelledby="collection-heading">
           <div className="section-head" data-reveal>
-            <div><p className="eyebrow section-kicker">The collection</p><h2 id="collection-heading">Find your frame.</h2></div>
-            <p>Four silhouettes, from a close sport wrap to a generous retro square.</p>
+            <h2 id="collection-heading">Collection</h2>
           </div>
           <div className="product-grid">
             {frames.map((frame) => (
@@ -216,15 +209,14 @@ export default function Storefront() {
           </div>
         </section>
 
-        <section className="story" id="lookbook" tabIndex={-1} aria-label="Coools lookbook">
+        <section className="story" id="lookbook" tabIndex={-1} aria-labelledby="lookbook-heading">
           <div className="story__photo" ref={story}>
             <div className="story__shot" key={scene.image}>
               <Image src={scene.image} alt={scene.alt} fill sizes="100vw" />
             </div>
             <div className="story__shade" />
             <div className="story__caption">
-              <p className="eyebrow">Coools lookbook</p>
-              <h2 className="story__title" key={scene.title}>{scene.title}</h2>
+              <h2 id="lookbook-heading">Lookbook</h2>
             </div>
           </div>
           <div className="story__tools">
@@ -246,7 +238,6 @@ export default function Storefront() {
             <span className="eyebrow">{preview.shape}</span>
           </div>
           <div className="fit__copy" data-reveal>
-            <p className="eyebrow section-kicker">A closer look</p>
             <h2 id="fit-heading">{preview.name}</h2>
             <p className="fit__description">{preview.description}</p>
             <div className="fit__swatches" role="group" aria-label="Choose a frame">
@@ -264,7 +255,6 @@ export default function Storefront() {
 
       <footer className="footer section-pad" id="footer">
         <div className="footer__top">
-          <div><p className="eyebrow">Coools eyewear</p><p className="footer__line">See you out there.</p></div>
           <nav aria-label="Footer navigation">
             <a href="#collection" onClick={navigate}>Collection</a>
             <a href="#lookbook" onClick={navigate}>Lookbook</a>
