@@ -5,14 +5,13 @@ import styles from "./store-menu.module.css";
 
 const features = [
   { label: "Collection", href: "#collection", image: "/images/campaign-afterimage.webp" },
-  { label: "Lookbook", href: "#lookbook", image: "/images/campaign.webp" },
+  { label: "Lookbook", href: "#lookbook", image: "/images/lookbook/lowtide-portrait.webp" },
 ] as const;
 
 const destinations = [
   { label: "Home", href: "#top" },
   { label: "Campaign", href: "#campaign" },
   { label: "Frame finishes", href: "#frame-colors" },
-  { label: "Frame details", href: "#details" },
 ] as const;
 
 export default function StoreMenu({

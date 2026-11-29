@@ -3,16 +3,16 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, Menu, Minus, Plus, X } from "lucide-react";
+import { ChevronDown, Menu, Minus, Plus, X } from "lucide-react";
 import gsap from "gsap";
-import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
-import { campaignCards, chapters, frames, price } from "./catalog";
+import { campaignCards, frames, price } from "./catalog";
 import type { Frame, FrameId } from "./catalog";
 import { useStoreMotion } from "./motion";
 import StickyCampaign from "./sticky-campaign";
 import FrameColors from "./frame-colors";
 import CollectionCard from "./collection-card";
+import ParallaxLookbook from "./parallax-lookbook";
 import StoreMenu from "./store-menu";
 
 type Bag = Partial<Record<FrameId, number>>;
@@ -39,24 +39,18 @@ function Wordmark() {
 export default function Storefront() {
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<Lenis | null>(null);
-  const lookbook = useRef<ScrollTrigger | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const menuAnimation = useRef<gsap.core.Timeline | null>(null);
   const menuClosing = useRef(false);
-  const story = useRef<HTMLDivElement>(null);
-  const fit = useRef<HTMLDivElement>(null);
   const [panel, setPanel] = useState<Panel>(null);
   const [bag, setBag] = useState<Bag>({});
   const [bagReady, setBagReady] = useState(false);
   const [activeFrame, setActiveFrame] = useState<Frame>(frames[0]);
-  const [preview, setPreview] = useState<Frame>(frames[0]);
-  const [chapter, setChapter] = useState(0);
   const [checkout, setCheckout] = useState(false);
   const [overHero, setOverHero] = useState(true);
   const count = Object.values(bag).reduce((sum, quantity) => sum + quantity, 0);
   const total = frames.reduce((sum, frame) => sum + frame.price * (bag[frame.id] ?? 0), 0);
-  const scene = chapters[chapter];
-  useStoreMotion(root, scroller, lookbook, chapters.length, setChapter);
+  useStoreMotion(root, scroller);
 
   useEffect(() => {
     const hero = root.current?.querySelector(".hero-runway");
@@ -107,22 +101,6 @@ export default function Storefront() {
     };
   }, [panel]);
 
-  useEffect(() => {
-    if (!story.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const context = gsap.context(() => {
-      gsap.from(".story__shot", { opacity: 0, scale: 1.045, duration: 0.72, ease: "power2.out", clearProps: "all" });
-    }, story);
-    return () => context.revert();
-  }, [chapter]);
-
-  useEffect(() => {
-    if (!fit.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const context = gsap.context(() => {
-      gsap.from(".fit__image", { opacity: 0.35, y: 12, scale: 0.97, duration: 0.42, ease: "power2.out", clearProps: "all" });
-    }, fit);
-    return () => context.revert();
-  }, [preview]);
-
   function closePanel(afterClose?: () => void) {
     if (menuClosing.current) return;
     const element = dialog.current;
@@ -154,23 +132,13 @@ export default function Storefront() {
       destination.focus({ preventScroll: true });
       if (scroller.current) {
         scroller.current.start();
-        const target = hash === "#lookbook" ? lookbook.current?.start ?? destination : destination;
-        scroller.current.scrollTo(target);
+        scroller.current.scrollTo(destination);
       } else {
         destination.scrollIntoView();
       }
     };
     if (dialog.current?.open) closePanel(scroll);
     else scroll();
-  }
-
-  function showScene(index: number) {
-    const trigger = lookbook.current;
-    if (trigger && scroller.current && window.scrollY >= trigger.start - 4 && window.scrollY <= trigger.end + 4) {
-      const point = trigger.start + (trigger.end - trigger.start) * (index + 0.5) / chapters.length;
-      scroller.current.scrollTo(point, { immediate: true });
-    }
-    setChapter(index);
   }
 
   function updateBag(id: FrameId, step: number) {
@@ -246,48 +214,7 @@ export default function Storefront() {
           </div>
         </section>
 
-        <section className="story" id="lookbook" tabIndex={-1} aria-labelledby="lookbook-heading">
-          <div className="story__photo" ref={story}>
-            <div className="story__shot" key={scene.image}>
-              <Image src={scene.image} alt={scene.alt} fill sizes="100vw" />
-            </div>
-            <div className="story__shade" />
-            <div className="story__caption">
-              <h2 id="lookbook-heading">Lookbook</h2>
-            </div>
-          </div>
-          <div className="story__tools">
-            <div className="story__tabs" role="group" aria-label="Lookbook scenes">
-              {chapters.map((item, index) => <button key={item.label} type="button" aria-pressed={chapter === index} onClick={() => showScene(index)}>{item.label}</button>)}
-            </div>
-            <div className="story__next">
-              <button type="button" aria-label="Previous scene" onClick={() => showScene((chapter + chapters.length - 1) % chapters.length)}><ChevronLeft size={20} /></button>
-              <button type="button" aria-label="Next scene" onClick={() => showScene((chapter + 1) % chapters.length)}><ChevronRight size={20} /></button>
-            </div>
-          </div>
-        </section>
-
-        <section className="fit section-pad" id="details" tabIndex={-1} aria-labelledby="fit-heading" ref={fit}>
-          <div className="fit__gallery" data-reveal>
-            <div className="fit__image" key={preview.id}>
-              <Image src={preview.image} alt={`${preview.name} in ${preview.color}`} fill sizes="(max-width: 620px) 90vw, 54vw" />
-            </div>
-            <span className="eyebrow">{preview.shape}</span>
-          </div>
-          <div className="fit__copy" data-reveal>
-            <h2 id="fit-heading">{preview.name}</h2>
-            <p className="fit__description">{preview.description}</p>
-            <div className="fit__swatches" role="group" aria-label="Choose a frame">
-              {frames.map((frame) => (
-                <button key={frame.id} type="button" aria-label={`${frame.name}, ${frame.color}`} aria-pressed={preview.id === frame.id} onClick={() => setPreview(frame)}>
-                  <span style={{ background: frame.swatch }} />
-                </button>
-              ))}
-            </div>
-            <p className="fit__color">{preview.color}</p>
-            <button type="button" className="button button--ink" onClick={() => addFrame(preview)}>Add to bag <span>{price(preview.price)}</span></button>
-          </div>
-        </section>
+        <ParallaxLookbook />
       </main>
 
       <footer className="footer section-pad" id="footer">
@@ -295,14 +222,16 @@ export default function Storefront() {
           <nav aria-label="Footer navigation">
             <a href="#collection" onClick={navigate}>Collection</a>
             <a href="#lookbook" onClick={navigate}>Lookbook</a>
-            <a href="#details" onClick={navigate}>Frame details</a>
           </nav>
           <a href="#top" onClick={navigate}>Back to top</a>
         </div>
         <div className="footer__brand" aria-hidden="true"><Wordmark /></div>
         <div className="footer__end">
           <span>© 2026 Coools Eyewear</span>
-          <a href="https://skiper-ui.com/v1/skiper17">Card motion by Skiper UI</a>
+          <span className="footer__credits">
+            <a href="https://skiper-ui.com/v1/skiper17">Card motion by Skiper UI</a>
+            <a href="https://skiper-ui.com/v1/skiper30">Parallax by Skiper UI</a>
+          </span>
         </div>
       </footer>
 

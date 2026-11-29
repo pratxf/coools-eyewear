@@ -72,21 +72,3 @@ export const campaignCards = [
     alt: "Man in translucent glacier-blue sunglasses by a cobalt-tiled pool",
   },
 ] as const;
-
-export const chapters = [
-  {
-    label: "Open air",
-    image: "/images/campaign.webp",
-    alt: "Person in sunglasses by an open-top car on the coast",
-  },
-  {
-    label: "Blue hour",
-    image: "/images/hero.webp",
-    alt: "Blue-lit portrait in cobalt sunglasses",
-  },
-  {
-    label: "In focus",
-    image: "/images/detail.webp",
-    alt: "Close-up of a sculpted cobalt sunglasses frame",
-  },
-];

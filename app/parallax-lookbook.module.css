@@ -1,0 +1,50 @@
+.lookbook {
+  --lookbook-gap: clamp(.625rem, 1.4vw, 1.5rem);
+  --lookbook-travel: clamp(3rem, 8.4vw, 9rem);
+  background: #fafaf8;
+  padding-inline: clamp(1.25rem, 3.2vw, 3.75rem);
+  padding-bottom: clamp(1.1rem, 2.2vw, 2.5rem);
+  overflow: clip;
+}
+
+.lookbook:focus { outline: none; }
+.lookbook :global(.section-head) { margin-bottom: 0; }
+
+.grid, .band {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lookbook-gap);
+}
+
+.band {
+  align-items: start;
+  padding-block: var(--lookbook-travel);
+}
+
+.column {
+  display: grid;
+  gap: var(--lookbook-gap);
+}
+
+.column:nth-child(2) { margin-top: clamp(1rem, 3.7vw, 3.75rem); }
+.band:nth-child(2) .column:nth-child(1) { margin-top: clamp(.5rem, 1.45vw, 1.5rem); }
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.photo img { object-fit: cover; }
+
+@media (max-width: 720px) {
+  .lookbook { --lookbook-travel: clamp(1.125rem, 5vw, 2.25rem); }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .band:nth-child(2) .column:nth-child(1) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lookbook { --lookbook-travel: clamp(1rem, 2vw, 2rem); }
+}

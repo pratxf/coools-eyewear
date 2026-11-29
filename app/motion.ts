@@ -9,9 +9,6 @@ import Lenis from "lenis";
 export function useStoreMotion(
   root: RefObject<HTMLDivElement | null>,
   scroller: RefObject<Lenis | null>,
-  lookbook: RefObject<ScrollTrigger | null>,
-  sceneCount: number,
-  setScene: (index: number) => void,
 ) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -28,8 +25,7 @@ export function useStoreMotion(
         const destination = document.getElementById(hash.slice(1));
         const margin = destination ? Number.parseFloat(getComputedStyle(destination).scrollMarginTop) || 0 : 0;
         const position = window.scrollY + (destination?.getBoundingClientRect().top ?? 0) - margin;
-        const target = hash === "#lookbook" ? lookbook.current?.start ?? position : position;
-        lenis.scrollTo(target, { immediate: true, force: true });
+        lenis.scrollTo(position, { immediate: true, force: true });
       }
 
       window.addEventListener("hashchange", syncHashScroll);
@@ -99,20 +95,8 @@ export function useStoreMotion(
             duration: 1,
           }, 0);
       }
-
-      const header = root.current?.querySelector(".header");
-      lookbook.current = ScrollTrigger.create({
-        trigger: ".story",
-        start: () => `top ${header?.getBoundingClientRect().height ?? 70}px`,
-        end: () => `+=${Math.round(window.innerHeight * 1.35)}`,
-        pin: true,
-        refreshPriority: 1,
-        anticipatePin: 1,
-        onUpdate: ({ progress }) => setScene(Math.min(sceneCount - 1, Math.floor(progress * sceneCount))),
-      });
-      return () => { lookbook.current = null; };
     }, root);
 
     return () => media.revert();
-  }, [root, scroller, lookbook, sceneCount, setScene]);
+  }, [root, scroller]);
 }
