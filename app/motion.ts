@@ -63,16 +63,15 @@ export function useStoreMotion(
           });
         }
 
-        const image = photo?.querySelector("img");
-        if (photo && image) {
-          gsap.timeline({ scrollTrigger: { trigger: photo, start: "top 86%", once: true } })
-            .fromTo(photo, { clipPath: "inset(0% 100% 0% 0%)" }, {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.82,
-              ease: "power3.inOut",
-              clearProps: "clipPath",
-            }, 0)
-            .from(image, { scale: 1.1, duration: 1.12, ease: "power3.out", clearProps: "transform" }, 0);
+        if (photo) {
+          gsap.from(photo, {
+            y: 14,
+            opacity: 0,
+            duration: 0.76,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: photo, start: "top 86%", once: true },
+          });
         }
       });
 
