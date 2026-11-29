@@ -226,25 +226,76 @@ section[id] { scroll-margin-top: var(--header); }
 }
 .hero__scroll:hover, .story__next button:hover { background: var(--paper); color: var(--navy); }
 
-.collection { padding-block: clamp(3.65rem, 7.5vw, 7rem) clamp(4.4rem, 8vw, 7.7rem); }
-.section-head { margin-bottom: 2.35rem; }
-.section-head h2, .fit h2 { font-size: clamp(3.35rem, 7vw, 7rem); font-weight: 500; line-height: .89; letter-spacing: -.09em; }
-.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.collection {
+  padding: clamp(2.9rem, 5.7vw, 5.4rem) clamp(1.25rem, 3.2vw, 3.75rem) clamp(4.4rem, 8vw, 7.7rem);
+  background: #fafaf8;
+}
+.collection:focus { outline: none; }
+.section-head { margin-bottom: clamp(1.45rem, 2.4vw, 2.15rem); }
+.section-head h2 {
+  font: 600 clamp(2.5rem, 3.4vw, 3.8rem)/.96 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.055em;
+}
+.fit h2 { font-weight: 500; line-height: .89; letter-spacing: -.09em; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.35vw, 1.5rem); }
+.product__media { position: relative; }
 .product__image {
   position: relative;
   overflow: hidden;
   display: block;
   width: 100%;
-  aspect-ratio: 1.5;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
-  background: var(--mist);
+  background: #e2e7f3;
   cursor: pointer;
 }
-.product__image img { object-fit: contain; transition: transform .55s cubic-bezier(.2,.65,.3,1); }
-.product:hover .product__image img, .product__image:focus-visible img { transform: scale(1.06); }
-.product__action { position: absolute; right: .6rem; bottom: .6rem; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--paper); transition: background .25s ease, color .25s ease, transform .25s ease; }
-.product:hover .product__action { transform: rotate(90deg); background: var(--blue); color: white; }
+.product__packshot { position: absolute; inset: 0; display: grid; place-items: center; }
+.product__packshot-crop {
+  position: relative;
+  width: 74%;
+  aspect-ratio: 3 / 2;
+  mask-image:
+    linear-gradient(to right, transparent, #000 4% 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 18% 82%, transparent);
+  mask-composite: intersect;
+}
+.product__packshot img { object-fit: contain; }
+.product__campaign {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .44s ease, transform .75s cubic-bezier(.22,.61,.36,1);
+}
+.product[data-campaign-ready]:is([data-show-campaign], :has(.product__image:focus-visible, .product__info button:focus-visible)) .product__campaign {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (hover: hover) {
+  .product[data-campaign-ready]:hover .product__campaign {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.product__preview {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.product__preview[aria-pressed="true"] { background: var(--ink); color: white; }
+@media (hover: none), (pointer: coarse) {
+  .product__preview { display: grid; }
+}
 .product__info { display: flex; justify-content: space-between; align-items: start; gap: .4rem; padding: .9rem 0 0; }
 .product__info h3 { font-size: clamp(1.06rem, 1.53vw, 1.4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
 .product__info h3 button { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
@@ -395,8 +446,6 @@ section[id] { scroll-margin-top: var(--header); }
   .section-head { margin-bottom: 1.45rem; }
   .product__info { display: grid; gap: .42rem; }
   .product__info p { font-size: .8rem; margin-top: .35rem; }
-  .product__action { right: .4rem; bottom: .4rem; width: 1.95rem; height: 1.95rem; }
-  .product__action svg { width: 1rem; }
   .story { min-height: max(33rem, 68svh); }
   .story__shot img { object-position: 61% center; }
   .story__caption { bottom: 6.6rem; }

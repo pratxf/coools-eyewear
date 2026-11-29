@@ -12,6 +12,7 @@ import type { Frame, FrameId } from "./catalog";
 import { useStoreMotion } from "./motion";
 import StickyCampaign from "./sticky-campaign";
 import FrameColors from "./frame-colors";
+import CollectionCard from "./collection-card";
 
 type Bag = Partial<Record<FrameId, number>>;
 type Panel = "menu" | "product" | "bag" | null;
@@ -200,18 +201,7 @@ export default function Storefront() {
             <h2 id="collection-heading">Collection</h2>
           </div>
           <div className="product-grid">
-            {frames.map((frame) => (
-              <article className="product" key={frame.id} data-reveal>
-                <button className="product__image" type="button" onClick={() => openFrame(frame)} aria-label={`View ${frame.name}`} aria-haspopup="dialog">
-                  <Image src={frame.image} alt={`${frame.name} sunglasses in ${frame.color}`} fill sizes="(max-width: 900px) 48vw, 24vw" />
-                  <span className="product__action" aria-hidden="true"><Plus size={21} strokeWidth={1.5} /></span>
-                </button>
-                <div className="product__info">
-                  <div><h3><button type="button" onClick={() => openFrame(frame)}>{frame.name}</button></h3><p><span className="swatch" style={{ background: frame.swatch }} /> {frame.color}</p></div>
-                  <span>{price(frame.price)}</span>
-                </div>
-              </article>
-            ))}
+            {frames.map((frame) => <CollectionCard key={frame.id} frame={frame} onOpen={openFrame} />)}
           </div>
         </section>
 
