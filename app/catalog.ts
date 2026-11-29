@@ -46,6 +46,29 @@ export type FrameId = Frame["id"];
 
 export const price = (amount: number) => `$${amount.toFixed(2)}`;
 
+export const campaignCards = [
+  {
+    id: "afterimage",
+    image: "/images/campaign-afterimage.webp",
+    alt: "Cobalt wraparound sunglasses on brushed metal with rippling blue reflections",
+  },
+  {
+    id: "daytrip",
+    image: "/images/campaign-daytrip.webp",
+    alt: "Woman in amber tortoiseshell sunglasses beside a sunlit stone building",
+  },
+  {
+    id: "nightshift",
+    image: "/images/campaign-nightshift.webp",
+    alt: "Glossy black sunglasses on a pale stone ledge with a long diagonal shadow",
+  },
+  {
+    id: "low-tide",
+    image: "/images/campaign-low-tide.webp",
+    alt: "Man in translucent glacier-blue sunglasses by a cobalt-tiled pool",
+  },
+] as const;
+
 export const chapters = [
   {
     label: "Open air",

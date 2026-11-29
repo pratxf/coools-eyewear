@@ -7,9 +7,10 @@ import { ChevronDown, ChevronLeft, ChevronRight, Menu, Minus, Plus, X } from "lu
 import gsap from "gsap";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
-import { chapters, frames, price } from "./catalog";
+import { campaignCards, chapters, frames, price } from "./catalog";
 import type { Frame, FrameId } from "./catalog";
 import { useStoreMotion } from "./motion";
+import StickyCampaign from "./sticky-campaign";
 
 type Bag = Partial<Record<FrameId, number>>;
 type Panel = "menu" | "product" | "bag" | null;
@@ -185,9 +186,11 @@ export default function Storefront() {
               </div>
               <a href="#collection" onClick={navigate} className="button button--paper hero__enter">Shop the collection</a>
             </div>
-            <a className="hero__scroll" href="#collection" onClick={navigate} aria-label="Scroll to the collection"><ChevronDown size={20} strokeWidth={1.5} /></a>
+            <a className="hero__scroll" href="#campaign" onClick={navigate} aria-label="Scroll to campaign photography"><ChevronDown size={20} strokeWidth={1.5} /></a>
           </section>
         </div>
+
+        <StickyCampaign cards={campaignCards} />
 
         <section className="collection section-pad" id="collection" tabIndex={-1} aria-labelledby="collection-heading">
           <div className="section-head" data-reveal>
@@ -263,7 +266,10 @@ export default function Storefront() {
           <a href="#top" onClick={navigate}>Back to top</a>
         </div>
         <div className="footer__brand" aria-hidden="true"><Wordmark /></div>
-        <div className="footer__end"><span>© 2026 Coools Eyewear</span></div>
+        <div className="footer__end">
+          <span>© 2026 Coools Eyewear</span>
+          <a href="https://skiper-ui.com/v1/skiper17">Card motion by Skiper UI</a>
+        </div>
       </footer>
 
       <dialog

@@ -295,7 +295,8 @@ section[id] { scroll-margin-top: var(--header); }
 .footer a { font-size: .875rem; }
 .footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .footer__brand { text-align: center; font-size: 32vw; margin-block: clamp(2rem, 4.5vw, 4.5rem) -.5vw; line-height: .8; }
-.footer__end { position: relative; border-top: 1px solid #f1f3ff58; padding-block: .9rem; font: .72rem/1.4 var(--mono); }
+.footer__end { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1rem; border-top: 1px solid #f1f3ff58; padding-block: .9rem; font: .75rem/1.4 var(--mono); }
+.footer__end a { font-size: inherit; }
 
 .panel {
   position: fixed;
