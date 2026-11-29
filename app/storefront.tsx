@@ -194,7 +194,7 @@ export default function Storefront() {
 
         <StickyCampaign cards={campaignCards} />
 
-        <FrameColors scroller={scroller} />
+        <FrameColors />
 
         <section className="collection section-pad" id="collection" tabIndex={-1} aria-labelledby="collection-heading">
           <div className="section-head" data-reveal>

@@ -67,7 +67,7 @@ export function createFrameRenderer(
       // Add premultiplied color so the aligned edges keep a constant opacity.
       output.globalCompositeOperation = "lighter";
       output.globalAlpha = mix;
-      output.drawImage(surfaces[low + 1], 0, 0);
+      output.drawImage(surfaces[(low + 1) % surfaces.length], 0, 0);
     }
   };
 }

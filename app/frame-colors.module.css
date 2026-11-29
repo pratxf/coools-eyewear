@@ -1,33 +1,31 @@
 .section {
-  --color-height: max(27rem, calc(100svh - var(--header)));
-  --color-travel: clamp(30rem, 104svh, 61rem);
   color: #161612;
   background: #fafaf8;
 }
 
 .stage {
-  display: flex;
-  height: var(--color-height);
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  padding: clamp(2.75rem, 9svh, 6.5rem) var(--gutter) clamp(1.5rem, 5svh, 4rem);
+  display: grid;
+  justify-items: center;
+  padding: clamp(3.8rem, 6.5vw, 7rem) var(--gutter) clamp(3.6rem, 6.8vw, 7rem);
 }
 
-.stage h2 {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  font: 600 clamp(3.15rem, 5.2vw, 6rem)/.96 "Cormorant Garamond", Georgia, serif;
+.copy { width: min(100%, 34rem); text-align: center; }
+.copy h2 {
+  font: 600 clamp(2.8rem, 4.4vw, 4.25rem)/.96 "Cormorant Garamond", Georgia, serif;
   letter-spacing: -.06em;
+}
+.copy p {
+  margin-top: clamp(1rem, 2vw, 1.65rem);
+  font: 400 clamp(1.22rem, 1.8vw, 1.55rem)/1.27 "Instrument Serif", Georgia, serif;
+  text-wrap: balance;
 }
 
 .visual {
   position: relative;
-  flex: 1;
-  width: min(100%, 74rem);
-  min-height: 0;
-  margin-top: clamp(1rem, 5svh, 4rem);
+  overflow: hidden;
+  width: min(100%, 52rem);
+  aspect-ratio: 2.55;
+  margin-top: clamp(1.1rem, 3.7vw, 3.3rem);
 }
 
 .render {
@@ -41,15 +39,15 @@
 .render[data-rendered] .source { opacity: 0; }
 .render[data-rendered] .canvas { opacity: 1; }
 
-.swatches {
-  position: relative;
+.controls, .swatches {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: .3rem;
 }
+.controls { align-items: center; margin-top: .35rem; gap: .6rem; }
 
-.swatches button {
+.controls button {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -61,17 +59,7 @@
   transition: border-color .25s ease;
 }
 
-.swatches button:hover,
+.controls button:hover,
 .swatches button[aria-pressed="true"] { border-color: #21232b; }
 .swatches button span { width: 1.45rem; height: 1.45rem; border-radius: 50%; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .section { min-height: calc(var(--color-height) + var(--color-travel)); }
-  .stage { position: sticky; top: var(--header); }
-}
-
-@media (max-width: 620px) {
-  .section { --color-travel: clamp(26rem, 82svh, 45rem); }
-  .stage { padding-block: clamp(3.4rem, 12svh, 5.5rem) 3rem; }
-  .visual { width: calc(100% + 1.5rem); margin-top: 0; }
-}
+.rotation { color: #595c65; }
