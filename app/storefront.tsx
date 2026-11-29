@@ -29,7 +29,7 @@ function readBag(): Bag {
 }
 
 function Wordmark() {
-  return <span className="wordmark">cools<span>®</span></span>;
+  return <span className="wordmark">coools</span>;
 }
 
 export default function Storefront() {
@@ -146,7 +146,7 @@ export default function Storefront() {
         <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog">
           <Menu size={17} strokeWidth={1.65} /> <span>Menu</span>
         </button>
-        <a className="header__brand" href="#top" onClick={navigate} aria-label="Cools home"><Wordmark /></a>
+        <a className="header__brand" href="#top" onClick={navigate} aria-label="Coools home"><Wordmark /></a>
         <nav className="header__links" aria-label="Main navigation">
           <a href="#collection" onClick={navigate}>Collection</a>
           <a href="#lookbook" onClick={navigate}>Lookbook</a>
@@ -195,14 +195,14 @@ export default function Storefront() {
           </div>
         </section>
 
-        <section className="story" id="lookbook" tabIndex={-1} aria-label="Cools lookbook">
+        <section className="story" id="lookbook" tabIndex={-1} aria-label="Coools lookbook">
           <div className="story__photo" ref={story}>
             <div className="story__shot" key={scene.image}>
               <Image src={scene.image} alt={scene.alt} fill sizes="100vw" />
             </div>
             <div className="story__shade" />
             <div className="story__caption">
-              <p className="eyebrow">Cools lookbook</p>
+              <p className="eyebrow">Coools lookbook</p>
               <h2 className="story__title" key={scene.title}>{scene.title}</h2>
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function Storefront() {
 
       <footer className="footer section-pad" id="footer">
         <div className="footer__top">
-          <div><p className="eyebrow">Cools eyewear</p><p className="footer__line">See you out there.</p></div>
+          <div><p className="eyebrow">Coools eyewear</p><p className="footer__line">See you out there.</p></div>
           <nav aria-label="Footer navigation">
             <a href="#collection" onClick={navigate}>Collection</a>
             <a href="#lookbook" onClick={navigate}>Lookbook</a>
@@ -252,7 +252,7 @@ export default function Storefront() {
           <a href="#top" onClick={navigate}>Back to top</a>
         </div>
         <div className="footer__brand" aria-hidden="true"><Wordmark /></div>
-        <div className="footer__end"><span>© 2026 Cools Eyewear</span></div>
+        <div className="footer__end"><span>© 2026 Coools Eyewear</span></div>
       </footer>
 
       <dialog
@@ -268,7 +268,7 @@ export default function Storefront() {
             <button type="button" className="icon-button" aria-label="Close panel" onClick={() => setPanel(null)} autoFocus><X size={24} strokeWidth={1.5} /></button>
           </div>
           {panel === "menu" && (
-            <nav className="menu-links" aria-label="Explore Cools">
+            <nav className="menu-links" aria-label="Explore Coools">
               <a href="#collection" onClick={navigate}>Collection</a>
               <a href="#lookbook" onClick={navigate}>Lookbook</a>
               <a href="#details" onClick={navigate}>Frame details</a>

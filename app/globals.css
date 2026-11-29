@@ -45,7 +45,6 @@ section[id] { scroll-margin-top: var(--header); }
 .eyebrow { font: 400 .75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .095em; }
 .section-kicker { margin-bottom: 1rem; color: #273ca6; }
 .wordmark { display: inline-block; font-weight: 700; line-height: .82; letter-spacing: -.112em; transform: skewX(-8deg); padding-right: .16em; }
-.wordmark > span { display: inline-block; vertical-align: top; margin: .08em 0 0 .32em; font-size: .28em; letter-spacing: 0; transform: skewX(8deg); }
 
 .header {
   position: fixed;
