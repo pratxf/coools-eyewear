@@ -73,7 +73,7 @@ export default function StickyCampaign({ cards }: { cards: readonly CampaignCard
                 src={card.image}
                 alt={card.alt}
                 fill
-                sizes="(max-width: 640px) 90vw, 42rem"
+                sizes="(max-width: 640px) 90vw, (max-width: 1280px) 90vw, 70rem"
                 loading={index === 0 ? "eager" : "lazy"}
               />
             </figure>

@@ -1,4 +1,5 @@
 .campaign {
+  --campaign-aspect: 1.5;
   --campaign-viewport: max(15rem, calc(100svh - var(--header)));
   --campaign-step: clamp(16rem, 75svh, 47rem);
   background: #eeede7;
@@ -12,7 +13,7 @@
 
 .frame {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   gap: .85rem;
   width: min(100%, 74rem);
 }
@@ -21,7 +22,7 @@
   position: relative;
   overflow: hidden;
   margin: 0;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--campaign-aspect);
   border-radius: .95rem;
   background: #dce1e8;
 }
@@ -43,9 +44,9 @@
   .campaign[data-scroll-stack] .frame {
     position: relative;
     display: block;
-    width: min(100%, 42rem, calc((var(--campaign-viewport) - 2.5rem) * .8));
+    width: min(100%, 70rem, calc((var(--campaign-viewport) - 2.5rem) * var(--campaign-aspect)));
     overflow: hidden;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--campaign-aspect);
     border-radius: .95rem;
     background: #e6e6e0;
     box-shadow: 0 1rem 3rem #1e293923;
