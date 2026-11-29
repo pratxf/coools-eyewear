@@ -36,8 +36,8 @@ export function useStoreMotion(
 
       if (window.scrollY < 80 && (window.location.hash === "" || window.location.hash === "#top")) {
         gsap.timeline({ defaults: { ease: "power3.out" } })
-          .from(".hero__mark-mask > span", { yPercent: 110, duration: 1.24 }, 0)
-          .from(".hero__portrait img", { y: 55, opacity: 0, duration: 1.35 }, 0.13)
+          .from(".hero__portrait img", { y: 55, duration: 1.35 }, 0)
+          .from(".hero__mark-mask > span", { yPercent: 110, duration: 1.24 }, 0.08)
           .from(".hero__title > span", { yPercent: 108, duration: 0.86 }, 0.39)
           .from(".hero__enter", { y: 13, opacity: 0, stagger: 0.075, duration: 0.6 }, 0.52);
       }
