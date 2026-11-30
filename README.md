@@ -42,9 +42,3 @@ Next.js exports the static site to `out/`. The repository’s `vercel.json` poin
 | [`app/motion.ts`](app/motion.ts) | Lenis setup, hero transitions, and scroll reveals |
 | [`components/ui/beam-wordmark-footer.tsx`](components/ui/beam-wordmark-footer.tsx) | Animated wordmark footer |
 | [`public/images/`](public/images/) | Product photography and campaign imagery |
-
-## Credits
-
-- Cormorant Garamond is bundled under the [SIL Open Font License](public/fonts/cormorant-garamond-license.txt).
-- The campaign stack and Lookbook adapt the [card stack](https://skiper-ui.com/v1/skiper17) and [parallax gallery](https://skiper-ui.com/v1/skiper30) patterns from Skiper UI.
-- The footer adapts the Beam Wordmark Footer component by [Kedhar](https://21st.dev/@kedhareswer).
