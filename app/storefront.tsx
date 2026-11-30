@@ -15,6 +15,7 @@ import CollectionCard from "./collection-card";
 import ParallaxLookbook from "./parallax-lookbook";
 import ProductEditorial from "./product-editorial";
 import StoreMenu from "./store-menu";
+import StoreEntrance from "./store-entrance";
 import BeamWordmarkFooter from "../components/ui/beam-wordmark-footer";
 
 type Bag = Partial<Record<FrameId, number>>;
@@ -181,6 +182,7 @@ export default function Storefront() {
 
   return (
     <div ref={root} id="top" tabIndex={-1}>
+      <StoreEntrance />
       <a className="skip" href="#collection" onClick={navigate}>Skip to collection</a>
       <header className={overHero ? "header header--over-hero" : "header"}>
         <button className="nav-menu" type="button" onClick={() => setPanel("menu")} aria-haspopup="dialog" aria-expanded={panel === "menu"}>

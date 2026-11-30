@@ -6,6 +6,55 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+function playHeroEntrance(root: HTMLDivElement | null) {
+  const page = document.documentElement;
+  const atHero = window.scrollY < 80 && (window.location.hash === "" || window.location.hash === "#top");
+  if (!atHero) {
+    page.removeAttribute("data-coools-intro");
+    return;
+  }
+
+  const intro = root?.querySelector<HTMLElement>("[data-store-intro]");
+  const animation = intro?.getAnimations()[0];
+  const hasPrelude = intro && animation && animation.playState !== "finished";
+  const elapsed = typeof animation?.currentTime === "number" ? animation.currentTime / 1000 : 0;
+  const hero = gsap.timeline({
+    delay: hasPrelude ? Math.max(0, .98 - elapsed) : 0,
+    defaults: { ease: "power3.out" },
+  })
+    .from(".hero__portrait img", { y: 55, duration: 1.35 }, 0)
+    .from(".hero__mark-mask > span", { yPercent: 110, duration: 1.24 }, 0.08)
+    .from(".hero__title > span", { yPercent: 108, duration: 0.86 }, 0.39)
+    .from(".hero__enter", { y: 13, opacity: 0, stagger: 0.075, duration: 0.6 }, 0.52);
+
+  if (!hasPrelude) return;
+
+  function finish() {
+    page.removeAttribute("data-coools-intro");
+    intro?.removeEventListener("animationend", onAnimationEnd);
+    window.removeEventListener("keydown", skip);
+    window.removeEventListener("pointerdown", skip);
+    window.removeEventListener("wheel", skip);
+    window.removeEventListener("hashchange", skip);
+  }
+
+  function skip() {
+    hero.progress(1);
+    finish();
+  }
+
+  function onAnimationEnd(event: AnimationEvent) {
+    if (event.target === intro) finish();
+  }
+
+  intro.addEventListener("animationend", onAnimationEnd);
+  window.addEventListener("keydown", skip);
+  window.addEventListener("pointerdown", skip);
+  window.addEventListener("wheel", skip, { passive: true });
+  window.addEventListener("hashchange", skip);
+  return finish;
+}
+
 export function useStoreMotion(
   root: RefObject<HTMLDivElement | null>,
   scroller: RefObject<Lenis | null>,
@@ -30,13 +79,7 @@ export function useStoreMotion(
 
       window.addEventListener("hashchange", syncHashScroll);
 
-      if (window.scrollY < 80 && (window.location.hash === "" || window.location.hash === "#top")) {
-        gsap.timeline({ defaults: { ease: "power3.out" } })
-          .from(".hero__portrait img", { y: 55, duration: 1.35 }, 0)
-          .from(".hero__mark-mask > span", { yPercent: 110, duration: 1.24 }, 0.08)
-          .from(".hero__title > span", { yPercent: 108, duration: 0.86 }, 0.39)
-          .from(".hero__enter", { y: 13, opacity: 0, stagger: 0.075, duration: 0.6 }, 0.52);
-      }
+      const finishEntrance = playHeroEntrance(root.current);
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
@@ -76,6 +119,7 @@ export function useStoreMotion(
       });
 
       return () => {
+        finishEntrance?.();
         window.removeEventListener("hashchange", syncHashScroll);
         gsap.ticker.remove(tick);
         lenis.destroy();

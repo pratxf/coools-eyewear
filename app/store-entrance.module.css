@@ -1,0 +1,94 @@
+.entrance {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: none;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f7f5ed;
+  background: #0b1231;
+}
+
+.entrance::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/images/hero-grain.png") repeat;
+  opacity: .24;
+  mix-blend-mode: soft-light;
+  content: "";
+}
+
+.light {
+  position: absolute;
+  z-index: -2;
+  inset: -24%;
+  background:
+    radial-gradient(ellipse at 47% 48%, #4668bb 0%, #243f86 23%, transparent 64%),
+    radial-gradient(ellipse at 75% 14%, #233d8c, transparent 52%);
+  animation: sweep 1.47s cubic-bezier(.23, .74, .27, 1) both;
+}
+
+.lockup {
+  display: grid;
+  justify-items: center;
+  animation: recede .39s ease-in .78s both;
+}
+
+.wordmark {
+  display: flex;
+  overflow: hidden;
+  padding: .02em .085em .14em;
+  font: 600 clamp(3.8rem, 13.4vw, 13.5rem)/.92 var(--coools-font);
+}
+
+.wordmark span {
+  display: block;
+  animation: rise .55s cubic-bezier(.18, .72, .28, 1) var(--letter-delay) both;
+}
+
+.wordmark span + span { margin-inline-start: -.038em; }
+
+.rule {
+  width: min(9rem, 24vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c5d4ff, transparent);
+  animation: draw .59s ease-out .13s both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-coools-intro]) .entrance {
+    display: grid;
+    animation: lift .57s cubic-bezier(.76, 0, .24, 1) .9s both;
+  }
+}
+
+@media (max-width: 620px) {
+  .wordmark { font-size: clamp(3.6rem, 18.5vw, 6rem); }
+}
+
+@keyframes sweep {
+  from { transform: translate3d(-11%, 4%, 0) scale(.94); opacity: .55; }
+  to { transform: translate3d(7%, -3%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes rise {
+  from { transform: translateY(103%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: .8; }
+}
+
+@keyframes recede {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-18px); opacity: 0; }
+}
+
+@keyframes lift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); visibility: hidden; }
+}
