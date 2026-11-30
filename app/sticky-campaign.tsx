@@ -32,7 +32,6 @@ export default function StickyCampaign({ cards }: { cards: readonly CampaignCard
         yPercent: (index: number) => index === 0 ? 0 : 100,
       });
 
-      // StickyCard_002 motion adapted from Skiper UI (https://skiper-ui.com/v1/skiper17).
       const timeline = gsap.timeline({
         defaults: { duration: 1, ease: "none" },
         scrollTrigger: {

@@ -5,10 +5,9 @@ import { ArrowUpRight } from "lucide-react"
 import "./beam-wordmark-footer.css"
 
 /**
- * Beam Wordmark Footer, adapted from Kedhar's 21st.dev component.
  * A diagonal shaft of light crosses the navy backdrop and wordmark.
  *
- * Optional social links and credits sit alongside navigation columns with accent
+ * Optional social links sit alongside navigation columns with accent
  * labels over hairlines. The copyright follows the full-width wordmark. Each
  * letter paints the same beam and pointer glow as the backdrop, aligned to the
  * section's own coordinates, so the light reads as one shaft passing behind
@@ -83,8 +82,6 @@ export type FooterSocial = {
 
 export type FooterLink = { label: string; href?: string }
 export type FooterColumn = { title: string; links: FooterLink[] }
-/** One credit line: `lead` muted, `label` bright (a link when it has an `href`), `tail` muted. */
-export type FooterCredit = { lead?: string; label: string; href?: string; tail?: string }
 
 export type BeamWordmarkFooterProps = {
   id?: string
@@ -94,7 +91,6 @@ export type BeamWordmarkFooterProps = {
   company?: string
   year?: number
   socials?: FooterSocial[]
-  credits?: FooterCredit[]
   columns?: FooterColumn[]
   onLinkClick?: (label: string, href?: string) => void
   onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void
@@ -102,7 +98,6 @@ export type BeamWordmarkFooterProps = {
   cut?: number
   background?: string
   ink?: string
-  muted?: string
   /** Labels, hairlines, the beam and the wordmark's lit edge. */
   accent?: string
   /** The wordmark's resting fill, top and foot. */
@@ -216,14 +211,12 @@ export default function BeamWordmarkFooter({
   company,
   year = new Date().getFullYear(),
   socials = DEFAULT_SOCIALS,
-  credits,
   columns = DEFAULT_COLUMNS,
   onLinkClick,
   onNavigate,
   cut = 0.14,
   background = "#02040b",
   ink = "#eef1f8",
-  muted = "#8a91a6",
   accent = "#3d6bff",
   wordTop = "#1d3fa3",
   wordFoot = "#060b22",
@@ -234,11 +227,6 @@ export default function BeamWordmarkFooter({
 }: BeamWordmarkFooterProps) {
   const word = (wordmark ?? brand).trim() || brand
   const letters = React.useMemo(() => Array.from(word), [word])
-  const credit = credits ?? [
-    { lead: brand + " template by ", label: "Kedhar", href: "https://21st.dev/@kedhareswer" },
-    { lead: "Part of ", label: "Night Shift", tail: " collection" },
-  ]
-  const showMeta = socials.length > 0 || credit.length > 0
 
   const rootRef = React.useRef<HTMLElement>(null)
   const wordRef = React.useRef<HTMLDivElement>(null)
@@ -419,7 +407,6 @@ export default function BeamWordmarkFooter({
     "--bwf-bg-rgb": hexToRgb(background, "2, 4, 11"),
     "--bwf-ink": ink,
     "--bwf-ink-rgb": hexToRgb(ink, "238, 241, 248"),
-    "--bwf-muted": muted,
     "--bwf-acc": hexToRgb(accent),
     "--bwf-lit": hexToRgb(accent),
     "--bwf-wt": wordTop,
@@ -460,8 +447,8 @@ export default function BeamWordmarkFooter({
       </div>
 
       <div className="bwf-inner">
-        {showMeta && <div className="bwf-col bwf-meta">
-          {socials.length > 0 && (
+        {socials.length > 0 && (
+          <div className="bwf-col bwf-meta">
             <ul className="bwf-socials">
               {socials.map((s, i) => (
                 <li key={s.label + i} className="bwf-fade" style={delay()}>
@@ -482,29 +469,8 @@ export default function BeamWordmarkFooter({
                 </li>
               ))}
             </ul>
-          )}
-          {credit.length > 0 && (
-            <div className="bwf-credits">
-              {credit.map((c, i) => (
-                <p key={i} className="bwf-fade" style={delay()}>
-                  {c.lead}
-                  {c.href ? (
-                    <a
-                      href={c.href}
-                      onClick={(e) => follow(e, c.label, c.href)}
-                      {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noreferrer" } : {})}
-                    >
-                      {c.label}
-                    </a>
-                  ) : (
-                    <b>{c.label}</b>
-                  )}
-                  {c.tail}
-                </p>
-              ))}
-            </div>
-          )}
-        </div>}
+          </div>
+        )}
 
         {columns.map((col, ci) => (
           <nav key={col.title + ci} className="bwf-col" aria-label={col.title}>

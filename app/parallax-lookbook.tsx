@@ -51,7 +51,6 @@ export default function ParallaxLookbook() {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      // Parallax_002 adapted from Skiper UI (https://skiper-ui.com/v1/skiper30).
       gsap.utils.toArray<HTMLElement>("[data-lookbook-band]", grid).forEach((band, bandIndex) => {
         const columns = gsap.utils.toArray<HTMLElement>("[data-lookbook-column]", band);
         const travel = (index: number) => parseFloat(getComputedStyle(band).paddingBlockStart) * bands[bandIndex][index].rate;

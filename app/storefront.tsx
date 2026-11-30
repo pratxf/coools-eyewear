@@ -246,7 +246,6 @@ export default function Storefront() {
         year={2026}
         columns={footerColumns}
         socials={[]}
-        credits={[]}
         onNavigate={navigate}
         background="#070a29"
         ink="#f6f5ee"
